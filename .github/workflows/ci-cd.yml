@@ -1,0 +1,146 @@
+name: CI/CD Pipeline - Test, Build & Deploy to Cloud Run
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "terraform/**"
+      - "docs/**"
+      - "**.md"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  PYTHON_VERSION: "3.11"
+  GCP_PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+  GCP_REGION: ${{ vars.GCP_REGION || 'europe-west1' }}
+  GAR_REPOSITORY: ${{ vars.GAR_REPOSITORY || 'cloud-devops-repo' }}
+  SERVICE_NAME: ${{ vars.SERVICE_NAME || 'cloud-devops-pipeline' }}
+
+jobs:
+  # ==========================================================================
+  # Job 1: Automated Linting & Unit/Integration Tests
+  # ==========================================================================
+  test:
+    name: Lint & Unit Tests (Pytest)
+    runs-on: ubuntu-latest
+    outputs:
+      gcp_configured: ${{ steps.check_gcp.outputs.configured }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: "pip"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Run Code Linter (Ruff)
+        run: ruff check app/ tests/
+
+      - name: Run Unit Tests with Coverage
+        run: pytest --cov=app --cov-report=term-missing --cov-report=xml
+
+      - name: Check GCP Deployment Credentials
+        id: check_gcp
+        env:
+          SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+        run: |
+          if [ -n "$SA_KEY" ] && [ -n "$PROJECT_ID" ]; then
+            echo "configured=true" >> $GITHUB_OUTPUT
+          else
+            echo "configured=false" >> $GITHUB_OUTPUT
+            echo "::notice::GCP_SA_KEY or GCP_PROJECT_ID secret is not set. Skipping Cloud Run deployment jobs until GCP secrets are configured."
+          fi
+
+  # ==========================================================================
+  # Job 2: Build Docker Image & Push to Google Artifact Registry
+  # ==========================================================================
+  build-and-push:
+    name: Docker Build & Push (Artifact Registry)
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.test.outputs.gcp_configured == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      image_uri: ${{ steps.meta.outputs.image_uri }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker ${{ env.GCP_REGION }}-docker.pkg.dev --quiet
+
+      - name: Compute Image URI
+        id: meta
+        run: |
+          IMAGE_URI="${{ env.GCP_REGION }}-docker.pkg.dev/${{ env.GCP_PROJECT_ID }}/${{ env.GAR_REPOSITORY }}/${{ env.SERVICE_NAME }}:${{ github.sha }}"
+          LATEST_URI="${{ env.GCP_REGION }}-docker.pkg.dev/${{ env.GCP_PROJECT_ID }}/${{ env.GAR_REPOSITORY }}/${{ env.SERVICE_NAME }}:latest"
+          echo "image_uri=${IMAGE_URI}" >> $GITHUB_OUTPUT
+          echo "latest_uri=${LATEST_URI}" >> $GITHUB_OUTPUT
+
+      - name: Build and Push Docker Image
+        run: |
+          docker build \
+            -t "${{ steps.meta.outputs.image_uri }}" \
+            -t "${{ steps.meta.outputs.latest_uri }}" \
+            .
+          docker push "${{ steps.meta.outputs.image_uri }}"
+          docker push "${{ steps.meta.outputs.latest_uri }}"
+
+  # ==========================================================================
+  # Job 3: Deploy Container to Google Cloud Run & Verify Health
+  # ==========================================================================
+  deploy:
+    name: Deploy to Google Cloud Run
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Deploy to Cloud Run
+        id: deploy
+        uses: google-github-actions/deploy-cloudrun@v2
+        with:
+          service: ${{ env.SERVICE_NAME }}
+          region: ${{ env.GCP_REGION }}
+          image: ${{ needs.build-and-push.outputs.image_uri }}
+          flags: "--allow-unauthenticated --port=8080 --min-instances=0 --max-instances=5 --memory=512Mi --cpu=1"
+          env_vars: |
+            APP_ENV=production
+            GCP_REGION=${{ env.GCP_REGION }}
+
+      - name: Smoke Test Live Cloud Run Endpoint
+        run: |
+          echo "Deployed Service URL: ${{ steps.deploy.outputs.url }}"
+          curl --fail --silent --show-error "${{ steps.deploy.outputs.url }}/health" | grep -q '"status":"healthy"'
+          echo "Smoke test passed!"

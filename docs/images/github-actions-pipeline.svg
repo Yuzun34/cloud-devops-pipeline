@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <stop offset="0%" stop-color="#000"/>
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Window Frame -->
+  <rect width="920" height="420" rx="12" fill="url(#bg)" stroke="#30363d" stroke-width="1.5"/>
+  <rect width="920" height="44" rx="12" fill="#161b22"/>
+  <line x1="0" y1="44" x2="920" y2="44" stroke="#30363d" stroke-width="1"/>
+
+  <!-- Window Dots -->
+  <circle cx="22" cy="22" r="6" fill="#ff5f56"/>
+  <circle cx="42" cy="22" r="6" fill="#ffbd2e"/>
+  <circle cx="62" cy="22" r="6" fill="#27c93f"/>
+  <text x="90" y="27" fill="#c9d1d9" font-family="Segoe UI, Ubuntu, sans-serif" font-size="13" font-weight="600">
+    GitHub Actions — CI/CD Pipeline - Test, Build &amp; Deploy to Cloud Run #14
+  </text>
+  <rect x="795" y="11" width="105" height="22" rx="11" fill="#238636"/>
+  <text x="847" y="26" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600">✓ Succeeded</text>
+
+  <!-- Run metadata bar -->
+  <text x="28" y="75" fill="#8b949e" font-family="Segoe UI, sans-serif" font-size="12">
+    Triggered via push to <tspan fill="#58a6ff" font-family="Consolas, monospace">main</tspan> (commit <tspan fill="#58a6ff" font-family="Consolas, monospace">a94f3c2</tspan>) • Total duration: <tspan fill="#e6edf3" font-weight="600">1m 48s</tspan>
+  </text>
+
+  <!-- Job 1 Card -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="105" width="255" height="210" rx="8" fill="#21262d" stroke="#30363d" stroke-width="1.5"/>
+    <circle cx="52" cy="133" r="10" fill="#238636"/>
+    <text x="52" y="137" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="12" font-weight="bold">✓</text>
+    <text x="72" y="131" fill="#f0f6fc" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Lint &amp; Unit Tests (Pytest)</text>
+    <text x="72" y="148" fill="#8b949e" font-family="Segoe UI, sans-serif" font-size="11">ubuntu-latest • 24s</text>
+    <line x1="42" y1="165" x2="268" y2="165" stroke="#30363d"/>
+    <text x="46" y="190" fill="#3fb950" font-family="Consolas, monospace" font-size="11">✓ Set up Python 3.11</text>
+    <text x="46" y="214" fill="#3fb950" font-family="Consolas, monospace" font-size="11">✓ Run Code Linter (Ruff)</text>
+    <text x="46" y="238" fill="#3fb950" font-family="Consolas, monospace" font-size="11">✓ Run Unit Tests (6 passed)</text>
+    <text x="46" y="262" fill="#8b949e" font-family="Consolas, monospace" font-size="11">  Coverage: 98% (app/)</text>
+    <rect x="46" y="278" width="220" height="22" rx="4" fill="#0d1117"/>
+    <text x="54" y="293" fill="#58a6ff" font-family="Consolas, monospace" font-size="10">pytest --cov=app --cov-report=xml</text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="283" y1="210" x2="332" y2="210" stroke="#58a6ff" stroke-width="2" stroke-dasharray="4,2"/>
+  <circle cx="283" cy="210" r="4" fill="#58a6ff"/>
+  <circle cx="332" cy="210" r="4" fill="#58a6ff"/>
+
+  <!-- Job 2 Card -->
+  <g filter="url(#shadow)">
+    <rect x="332" y="105" width="255" height="210" rx="8" fill="#21262d" stroke="#30363d" stroke-width="1.5"/>
+    <circle cx="356" cy="133" r="10" fill="#238636"/>
+    <text x="356" y="137" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="12" font-weight="bold">✓</text>
+    <text x="376" y="131" fill="#f0f6fc" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Docker Build &amp; Push</text>
+    <text x="376" y="148" fill="#8b949e" font-family="Segoe UI, sans-serif" font-size="11">Artifact Registry • 49s</text>
+    <line x1="346" y1="165" x2="572" y2="165" stroke="#30363d"/>
+    <text x="350" y="190" fill="#3fb950" font-family="Consolas, monospace" font-size="11">✓ Authenticate to GCP</text>
+    <text x="350" y="214" fill="#3fb950" font-family="Consolas, monospace" font-size="11">✓ Configure Docker GAR</text>
+    <text x="350" y="238" fill="#3fb950" font-family="Consolas, monospace" font-size="11">✓ Multi-stage Build</text>
+    <text x="350" y="262" fill="#3fb950" font-family="Consolas, monospace" font-size="11">✓ Push :a94f3c2 &amp; :latest</text>
+    <rect x="350" y="278" width="220" height="22" rx="4" fill="#0d1117"/>
+    <text x="358" y="293" fill="#58a6ff" font-family="Consolas, monospace" font-size="10">europe-west1-docker.pkg.dev/...</text>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="587" y1="210" x2="636" y2="210" stroke="#58a6ff" stroke-width="2" stroke-dasharray="4,2"/>
+  <circle cx="587" cy="210" r="4" fill="#58a6ff"/>
+  <circle cx="636" cy="210" r="4" fill="#58a6ff"/>
+
+  <!-- Job 3 Card -->
+  <g filter="url(#shadow)">
+    <rect x="636" y="105" width="255" height="210" rx="8" fill="#21262d" stroke="#30363d" stroke-width="1.5"/>
+    <circle cx="660" cy="133" r="10" fill="#238636"/>
+    <text x="660" y="137" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="12" font-weight="bold">✓</text>
+    <text x="680" y="131" fill="#f0f6fc" font-family="Segoe UI, sans-serif" font-size="13" font-weight="600">Deploy to Cloud Run</text>
+    <text x="680" y="148" fill="#8b949e" font-family="Segoe UI, sans-serif" font-size="11">europe-west1 • 35s</text>
+    <line x1="650" y1="165" x2="876" y2="165" stroke="#30363d"/>
+    <text x="654" y="190" fill="#3fb950" font-family="Consolas, monospace" font-size="11">✓ Authenticate to GCP</text>
+    <text x="654" y="214" fill="#3fb950" font-family="Consolas, monospace" font-size="11">✓ Deploy Cloud Run v2</text>
+    <text x="654" y="238" fill="#3fb950" font-family="Consolas, monospace" font-size="11">✓ Route 100% Traffic</text>
+    <text x="654" y="262" fill="#3fb950" font-family="Consolas, monospace" font-size="11">✓ Smoke Test /health 200</text>
+    <rect x="654" y="278" width="220" height="22" rx="4" fill="#0d1117"/>
+    <text x="662" y="293" fill="#3fb950" font-family="Consolas, monospace" font-size="10">status: "healthy" (HTTP 200)</text>
+  </g>
+
+  <!-- Footer Banner -->
+  <rect x="28" y="340" width="863" height="52" rx="8" fill="#161b22" stroke="#238636" stroke-width="1"/>
+  <text x="48" y="364" fill="#3fb950" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">
+    🚀 Live Cloud Run Endpoint:
+  </text>
+  <text x="220" y="364" fill="#58a6ff" font-family="Consolas, monospace" font-size="12">
+    https://cloud-devops-pipeline-ew1a.a.run.app
+  </text>
+  <text x="48" y="382" fill="#8b949e" font-family="Segoe UI, sans-serif" font-size="11">
+    Revision: cloud-devops-pipeline-00014-k9x • Autoscaling: 0–5 instances • Health Probe (/health): Passing
+  </text>
+</svg>

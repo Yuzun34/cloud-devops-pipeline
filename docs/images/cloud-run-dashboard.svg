@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="100%" height="100%">
+  <rect width="920" height="400" rx="12" fill="#ffffff" stroke="#dadce0" stroke-width="1.5"/>
+
+  <!-- GCP Top Bar -->
+  <rect width="920" height="48" rx="12" fill="#1a73e8"/>
+  <rect y="36" width="920" height="12" fill="#1a73e8"/>
+  <text x="24" y="30" fill="#ffffff" font-family="Segoe UI, Roboto, sans-serif" font-size="16" font-weight="700">
+    Google Cloud Platform — Cloud Run
+  </text>
+  <rect x="730" y="12" width="166" height="24" rx="4" fill="#174ea6"/>
+  <text x="813" y="28" text-anchor="middle" fill="#ffffff" font-family="Consolas, monospace" font-size="11">Region: europe-west1</text>
+
+  <!-- Service Header -->
+  <circle cx="40" cy="84" r="11" fill="#1e8e3e"/>
+  <text x="40" y="88" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">✓</text>
+  <text x="62" y="89" fill="#202124" font-family="Segoe UI, Roboto, sans-serif" font-size="20" font-weight="700">cloud-devops-pipeline</text>
+  <text x="62" y="114" fill="#5f6368" font-family="Segoe UI, sans-serif" font-size="12">
+    URL: <tspan fill="#1a73e8" font-family="Consolas, monospace">https://cloud-devops-pipeline-ew1a.a.run.app</tspan>  •  Managed by: <tspan fill="#202124" font-weight="600">Terraform &amp; GitHub Actions</tspan>
+  </text>
+
+  <line x1="24" y1="132" x2="896" y2="132" stroke="#e0e0e0"/>
+
+  <!-- Metric Cards -->
+  <!-- Card 1: Active Revision -->
+  <rect x="24" y="150" width="276" height="115" rx="8" fill="#f8f9fa" stroke="#dadce0"/>
+  <text x="42" y="176" fill="#5f6368" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">ACTIVE REVISION (100% TRAFFIC)</text>
+  <text x="42" y="204" fill="#1e8e3e" font-family="Consolas, monospace" font-size="14" font-weight="700">cloud-devops-pipeline-00014-k9x</text>
+  <text x="42" y="228" fill="#5f6368" font-family="Segoe UI, sans-serif" font-size="12">Container Port: 8080 • 1 vCPU / 512 MiB</text>
+  <text x="42" y="248" fill="#5f6368" font-family="Segoe UI, sans-serif" font-size="12">Startup &amp; Liveness Probe: /health (OK)</text>
+
+  <!-- Card 2: Autoscaling & Security -->
+  <rect x="322" y="150" width="276" height="115" rx="8" fill="#f8f9fa" stroke="#dadce0"/>
+  <text x="340" y="176" fill="#5f6368" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">SCALING &amp; RUNTIME IDENTITY</text>
+  <text x="340" y="204" fill="#202124" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">Min: 0  |  Max: 5 Instances</text>
+  <text x="340" y="228" fill="#5f6368" font-family="Segoe UI, sans-serif" font-size="12">Ingress: All Traffic (Public HTTPS)</text>
+  <text x="340" y="248" fill="#5f6368" font-family="Consolas, monospace" font-size="11">SA: cloud-devops-pipeline-sa@...</text>
+
+  <!-- Card 3: Request Latency & Status -->
+  <rect x="620" y="150" width="276" height="115" rx="8" fill="#f8f9fa" stroke="#dadce0"/>
+  <text x="638" y="176" fill="#5f6368" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">HEALTH &amp; PERFORMANCE (P95)</text>
+  <text x="638" y="204" fill="#1a73e8" font-family="Segoe UI, sans-serif" font-size="20" font-weight="700">14.2 ms</text>
+  <text x="638" y="228" fill="#1e8e3e" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">99.98% HTTP 2xx Success Rate</text>
+  <text x="638" y="248" fill="#5f6368" font-family="Segoe UI, sans-serif" font-size="12">Cold Start Time: ~620 ms</text>
+
+  <!-- Terraform State Box -->
+  <rect x="24" y="284" width="872" height="92" rx="8" fill="#1e293b"/>
+  <text x="42" y="308" fill="#38bdf8" font-family="Consolas, monospace" font-size="12">$ terraform apply -auto-approve</text>
+  <text x="42" y="330" fill="#4ade80" font-family="Consolas, monospace" font-size="12">
+    Apply complete! Resources: 6 added, 0 changed, 0 destroyed.
+  </text>
+  <text x="42" y="352" fill="#e2e8f0" font-family="Consolas, monospace" font-size="12">
+    Outputs: cloud_run_service_url = "https://cloud-devops-pipeline-ew1a.a.run.app"
+  </text>
+</svg>

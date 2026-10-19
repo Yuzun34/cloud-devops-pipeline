@@ -1,0 +1,12 @@
+# Copy this file to terraform.tfvars and replace with your own GCP Project ID
+project_id          = "your-gcp-project-id"
+region              = "europe-west1"
+service_name        = "cloud-devops-pipeline"
+artifact_repo_name  = "cloud-devops-repo"
+image_tag           = "latest"
+environment         = "production"
+min_instances       = 0
+max_instances       = 5
+cpu_limit           = "1000m"
+memory_limit        = "512Mi"
+allow_public_access = true
