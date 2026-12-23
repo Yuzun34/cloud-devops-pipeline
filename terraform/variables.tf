@@ -42,7 +42,7 @@ variable "min_instances" {
 variable "max_instances" {
   description = "Maximum number of Cloud Run container instances for autoscaling"
   type        = number
-  default     = 5
+  default     = 1
 }
 
 variable "cpu_limit" {

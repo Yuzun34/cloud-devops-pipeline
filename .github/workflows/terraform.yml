@@ -1,4 +1,4 @@
-name: Infrastructure as Code - Terraform Plan & Apply
+name: Terraform
 
 on:
   push:
@@ -13,9 +13,11 @@ on:
       - "terraform/**"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 env:
   TF_WORKING_DIR: "./terraform"
-  TF_VAR_project_id: ${{ secrets.GCP_PROJECT_ID || 'placeholder-project-id' }}
   TF_VAR_region: ${{ vars.GCP_REGION || 'europe-west1' }}
 
 jobs:
@@ -45,6 +47,7 @@ jobs:
 
       - name: Check GCP Credentials for Plan & Apply
         id: check_gcp
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.TF_STATE_BUCKET != ''
         env:
           SA_KEY: ${{ secrets.GCP_SA_KEY }}
           PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
@@ -62,8 +65,21 @@ jobs:
         with:
           credentials_json: ${{ secrets.GCP_SA_KEY }}
 
+      - name: Initialise shared state
+        if: steps.check_gcp.outputs.configured == 'true'
+        env:
+          BUCKET: ${{ vars.TF_STATE_BUCKET }}
+        run: |
+          grep -Eq '^[[:space:]]*backend "gcs"' providers.tf || {
+            echo "::error::Enable the GCS backend in terraform/providers.tf before using shared state."
+            exit 1
+          }
+          terraform init -input=false -reconfigure -backend-config="bucket=$BUCKET"
+
       - name: Terraform Plan
         if: steps.check_gcp.outputs.configured == 'true'
+        env:
+          TF_VAR_project_id: ${{ secrets.GCP_PROJECT_ID }}
         id: plan
         run: terraform plan -no-color -input=false -out=tfplan
 

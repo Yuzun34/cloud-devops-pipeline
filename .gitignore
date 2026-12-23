@@ -17,11 +17,16 @@ htmlcov/
 .env
 .env.*
 !.env.example
+gha-creds-*.json
+application_default_credentials.json
+service-account*.json
 
 # Terraform
 **/.terraform/*
 *.tfstate
 *.tfstate.*
+tfplan
+*.tfplan
 crash.log
 crash.*.log
 *.tfvars

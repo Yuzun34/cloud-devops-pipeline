@@ -22,9 +22,8 @@ START_TIME = time.time()
 app = FastAPI(
     title="Cloud DevOps Pipeline API",
     description=(
-        "Production-ready Python FastAPI service containerized with Docker, "
-        "tested and deployed via GitHub Actions to Google Cloud Run, "
-        "and provisioned with Terraform (IaC)."
+        "Demo API for tracking deployment records in memory. "
+        "Records are shared and reset on restart. Do not submit sensitive data."
     ),
     version=__version__,
     docs_url="/docs",

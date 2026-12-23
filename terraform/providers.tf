@@ -8,9 +8,8 @@ terraform {
     }
   }
 
-  # Optional: Uncomment to store Terraform state remotely in a Google Cloud Storage (GCS) bucket
+  # Optional: uncomment for shared state and pass the bucket to terraform init.
   # backend "gcs" {
-  #   bucket = "your-terraform-state-bucket-name"
   #   prefix = "cloud-devops-pipeline/state"
   # }
 }
